@@ -7,7 +7,7 @@ Evaluacion final: Implementacion de un modelo de Machine Learning (20%).
 | Entregable | Donde esta |
 |---|---|
 | Notebook con el desarrollo de la practica | `01_ML_Prediccion_Supervivencia.ipynb` (esta carpeta) |
-| Presentacion en diapositivas | https://claude.ai/artifact/P2e7yVCGjtpx1z2U3Szqfs (descargable en PDF o PPTX desde la pagina) |
+| Presentacion en diapositivas | https://claude.ai/artifact/P2e7yVCGjtpx1z2U3Szqfs (editable, descargable en PDF o PPTX desde la pagina) y copia en PDF ya en el repo: `presentacion_y_guion/Presentacion_ML_Prediccion_Supervivencia.pdf` |
 | Guion para el video (4 personas) | `presentacion_y_guion/Guion_Video_ML_4_Personas.pdf` (tambien en el Escritorio) |
 | Pestaña "Machine Learning" en el dashboard | `dashboard_streamlit/app.py` (en la raiz del repo) |
 
