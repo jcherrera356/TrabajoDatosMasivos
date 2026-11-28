@@ -11,18 +11,40 @@ Evaluacion final: Implementacion de un modelo de Machine Learning (20%).
 | Guion para el video (4 personas) | `presentacion_y_guion/Guion_Video_ML_4_Personas.pdf` (tambien en el Escritorio) |
 | Pestaña "Machine Learning" en el dashboard | `dashboard_streamlit/app.py` (en la raiz del repo) |
 
-## Pendiente antes de grabar el video
+## Resultados reales del modelo
 
-1. **Correr el notebook en Databricks.** Yo (el asistente) no puedo ejecutar PySpark/Spark MLlib
-   por fuera de Databricks -solo valido SQL en vivo contra el warehouse. El notebook esta
-   completo y listo para correr, pero los numeros reales (AUC, accuracy, F1, importancia de
-   variables) solo existen despues de correrlo.
-2. Una vez corrido, el notebook persiste las metricas en `datos_empresas.ml.de_metricas_modelo`
-   y `datos_empresas.ml.de_importancia_variables`. La pestaña "Machine Learning" del dashboard
-   los lee en vivo automaticamente -no hace falta tocar el codigo del dashboard.
-3. **Completar los valores entre corchetes** `[__]` en la presentacion (diapositivas "Evaluacion"
-   e "Interpretacion") y en el guion del video, con los numeros reales que arrojo el notebook.
-4. Grabar el video siguiendo el guion de las 4 personas.
+El notebook ya corrio en Databricks. Resultados sobre el conjunto de prueba (529.102 empresas,
+entrenado con 2.121.966):
+
+| Metrica | Valor |
+|---|---|
+| AUC-ROC | 0.804 |
+| Accuracy | 77.9% |
+| F1-score | 0.796 |
+| Recall canceladas | 65.1% |
+
+Importancia de variables (Random Forest), de mayor a menor peso:
+
+| Variable | Importancia |
+|---|---|
+| Antiguedad (años) | 0.409 |
+| Camara de comercio | 0.289 |
+| Tipo de organizacion juridica | 0.284 |
+| Actividad economica (CIIU) | 0.018 |
+| Es proveedor del Estado | 0.0003 |
+
+**Hallazgo a destacar:** en el TP3, ser proveedor del Estado parecia una de las variables mas
+asociadas con la supervivencia. Aqui, compitiendo contra las demas variables dentro del modelo,
+su peso real es casi nulo -lo mas probable es que esa relacion la explicara en realidad la
+antiguedad de la empresa. El modelo no invalida el TP3, lo complementa: separa correlacion
+descriptiva de peso predictivo real.
+
+Estos numeros ya estan reflejados en la presentacion, el guion del video y la pestaña "Machine
+Learning" del dashboard (que los lee en vivo desde `datos_empresas.ml`).
+
+## Pendiente
+
+1. Grabar el video siguiendo el guion de las 4 personas (`presentacion_y_guion/Guion_Video_ML_4_Personas.pdf`).
 
 ## Por que Random Forest (resumen)
 
